@@ -20,7 +20,7 @@ clusterGroup:
   - devsecops-ci
   - openshift-storage
   - quay-enterprise
-  
+
 #  subscriptions:  OpenShift Operator subscriptions from OLM/OperatorHub
 #  - name: the Operator package name (required)
 #    namespace: expected namespace as specified by Operator (defaults to openshift-operators)
@@ -104,7 +104,7 @@ clusterGroup:
       ignoreDifferences:
       - group: operators.openshift.io
         kind: Console
-        jsonPointers: 
+        jsonPointers:
           - /spec/plugins
 
     vault:
@@ -188,4 +188,3 @@ clusterGroup:
 #    path: path/to/myapp
 #    repoURL: https://github.com/vendor/applications.git
 #    targetRevision: main
-

@@ -22,21 +22,21 @@ spec:
       script: >
         #!/usr/bin/env bash
 
-        echo '## Getting Syft ##' 
+        echo '## Getting Syft ##'
 
         pwd
 
         curl -sSfL
         https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s
-        -- -b . 
+        -- -b .
 
         chmod +x ./syft
 
-        echo '## Scanning folder and generating SBOM ##' 
+        echo '## Scanning folder and generating SBOM ##'
 
         ./syft $(params.APP_PATH) -o spdx-json=sbom.json
 
-        echo '## SBOM content ##' 
+        echo '## SBOM content ##'
 
         cat ./sbom.json
   workspaces:

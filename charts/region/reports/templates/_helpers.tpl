@@ -47,4 +47,3 @@ Selector labels
 app: reports-repo
 deployment: reports-repo
 {{- end }}
-

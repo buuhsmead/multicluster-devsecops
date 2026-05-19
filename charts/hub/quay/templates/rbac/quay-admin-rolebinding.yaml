@@ -12,4 +12,3 @@ subjects:
   - kind: ServiceAccount
     name: quay-admin-sa
     namespace: {{ .Values.quay.namespace }}
-

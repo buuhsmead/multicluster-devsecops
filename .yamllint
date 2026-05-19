@@ -1,0 +1,22 @@
+---
+# YAML Lint configuration
+extends: default
+
+rules:
+  line-length: disable
+  truthy: disable
+  comments-indentation: disable
+  document-start: disable
+  comments: disable
+  braces: disable
+  brackets: disable
+  indentation: disable
+  key-duplicates: disable
+  quoted-strings: disable
+  trailing-spaces: disable
+
+# Ignore Helm template files (contain {{ }} syntax)
+ignore: |
+  charts/
+  common/
+  overrides/

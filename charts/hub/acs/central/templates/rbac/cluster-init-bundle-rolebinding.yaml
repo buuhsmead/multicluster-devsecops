@@ -13,4 +13,3 @@ subjects:
   - kind: ServiceAccount
     name: create-cluster-init
     namespace: stackrox
-

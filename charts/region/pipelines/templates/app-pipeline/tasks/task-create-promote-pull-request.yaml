@@ -74,7 +74,7 @@ spec:
 
         import os
 
-        import requests 
+        import requests
 
 
         gitea_user = "$(params.GIT_USERNAME)"
@@ -107,11 +107,11 @@ spec:
         headers = {'Content-Type': 'application/json'}
 
         resp = requests.post(url = giteaURL + "/api/v1/repos/" + gitea_user +
-        "/spring-petclinic-config/pulls", 
-                            headers = headers, 
-                            auth = (gitea_user, gitea_pwd), 
-                            data = data_pr) 
-                             
+        "/spring-petclinic-config/pulls",
+                            headers = headers,
+                            auth = (gitea_user, gitea_pwd),
+                            data = data_pr)
+
 
         if resp.status_code != 200:
           print("Error creating pull-request (status code: {})".format(resp.status_code))

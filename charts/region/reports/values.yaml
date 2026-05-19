@@ -10,7 +10,7 @@ replicaCount: 1
 
 containers:
   - name: uploader
-    image: 
+    image:
       repository: quay.io/hybridcloudpatterns/go-simple-uploader:latest
       pullPolicy: IfNotPresent
     volumeMounts:
@@ -22,7 +22,7 @@ containers:
       - name: UPLOADER_DIRECTORY
         value: "/fileuploads"
   - name: nginx
-    image: 
+    image:
       repository: quay.io/hybridcloudpatterns/nginx:latest
       pullPolicy: IfNotPresent
     port: 8080
@@ -55,8 +55,8 @@ volumes:
     - name: htpasswd
       secret:
         secretName: reports-nginx-htpasswd
-        
-  
+
+
 port:
   containerPort: 8080
   protocol: TCP

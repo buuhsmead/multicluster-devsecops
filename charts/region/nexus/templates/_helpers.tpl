@@ -46,4 +46,3 @@ Selector labels
 {{- define "nexus.selectorLabels" -}}
 app: {{ include "nexus.name" . }}
 {{- end }}
-

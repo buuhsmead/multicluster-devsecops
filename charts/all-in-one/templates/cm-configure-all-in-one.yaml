@@ -10,14 +10,14 @@ data:
   configure-all-in-one.sh: |
       echo -n "Checking if quay-enterpise namespace exists ..."
       EXISTS=$(oc get ns quay-enterprise > /dev/null 2>&1; echo $?)
-      
+
       while [ $EXISTS -ne 0 ]; do
         sleep 3
         echo -n "."
         EXISTS=$(oc get ns quay-enterprise > /dev/null 2>&1; echo $?)
       done
       echo "done"
-      
+
       sleep 2
       echo -n "Checking if route for Quay application exists ..."
       EXISTS=$(oc get route quay-registry-quay -n quay-enterprise  > /dev/null 2>&1; echo $?)
@@ -29,7 +29,7 @@ data:
       done
       echo "done"
       sleep 2
-      
+
       echo -n "Getting route for Quay application ..."
       #REGISTRY=$(oc get route -n quay-enterprise quay-registry-quay -o json | grep quay-registry-hostname | cut -d ':' -f 2 | tr -d '"' | tr -d ' ')
       REGISTRY=quay-registry-quay-quay-enterprise.{{ .Values.global.localClusterDomain }}
@@ -42,14 +42,14 @@ data:
       EOF
       oc patch --patch-file /tmp/registry.json image.config.openshift.io/cluster --type=merge
       sleep 2
-      
+
       echo "Verify you config is updated"
       oc get image.config.openshift.io/cluster -o yaml
-      
+
       echo "Checking to nodes for change"
-      
+
       NODES=$(oc get nodes | grep -v NAME | awk '{print $1}')
-      
+
       for node in $NODES; do
         echo "Checking [$node] for updates. This could take a while."
         UPDATED=$(oc debug -q node/$node -- chroot /host cat /etc/containers/registries.conf | grep location > /dev/null 2>&1;echo $?)
@@ -59,7 +59,7 @@ data:
         done
         echo "[$node] has been updated"
       done
-      
+
       # copy quay pull secret into pipeline namespace
       echo -n "Copy quay pull secret into pipeline namespace ... "
       EXISTS=$(oc get secrets | grep quay-pull-secret > /dev/null 2>&1; echo $?)
@@ -69,13 +69,12 @@ data:
       else
         echo " already exists"
       fi
-      
-      
+
+
       echo "Updating default service account"
       cat <<EOF > /tmp/default-sa-update.json
-      imagePullSecrets:  
+      imagePullSecrets:
       - name: quay-pull-secret
       EOF
       oc patch --patch-file /tmp/default-sa-update.json sa/default -n devsecops-dev --type=merge
       echo "Done updating default service account"
-

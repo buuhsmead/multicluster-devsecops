@@ -42,14 +42,14 @@ apiVersion: policy.open-cluster-management.io/v1
 kind: PlacementBinding
 metadata:
   name: acs-integrations-token-placement-binding
-placementRef:
-  name: acs-integrations-token-placement
-  kind: PlacementRule
-  apiGroup: apps.open-cluster-management.io
-subjects:
-  - name: policy-acs-integrations-token
-    kind: Policy
-    apiGroup: policy.open-cluster-management.io
+  placementRef:
+    name: acs-integrations-token-placement
+    kind: PlacementRule
+    apiGroup: apps.open-cluster-management.io
+  subjects:
+    - name: policy-acs-integrations-token
+      kind: Policy
+      apiGroup: policy.open-cluster-management.io
 ---
 # We need to run this on any managed cluster but not on the HUB
 apiVersion: apps.open-cluster-management.io/v1

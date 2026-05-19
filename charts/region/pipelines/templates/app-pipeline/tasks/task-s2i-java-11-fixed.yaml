@@ -42,7 +42,7 @@ spec:
   - description: Digest of the image just built.
     name: IMAGE_DIGEST
   - description: URL of the image used by Tekton Chains to push the OCI images
-    name: IMAGE_URL  
+    name: IMAGE_URL
   steps:
   - args:
     - |-

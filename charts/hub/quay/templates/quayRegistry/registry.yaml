@@ -7,10 +7,10 @@ metadata:
     argocd.argoproj.io/sync-wave: "4"
 spec:
   components:
-{{- range .Values.quay.component }}
+  {{- range .Values.quay.component }}
     - kind: {{ .name }}
       managed: {{ .managed | default "false" }}
-{{- end }}
-{{- if .Values.quay.configBundleSecret.deploy }}
+  {{- end }}
+  {{- if .Values.quay.configBundleSecret.deploy }}
   configBundleSecret: {{ .Values.quay.configBundleSecret.name }}
-{{- end }}
+  {{- end }}

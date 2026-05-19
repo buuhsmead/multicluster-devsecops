@@ -11,7 +11,7 @@ provisioner: {{ .Values.cloudProvider.provisioner }}
 reclaimPolicy: Delete
 volumeBindingMode: Immediate
 {{- else if eq .Values.cloudProvider.storageClass "managed-premium" }}
-parameters: 
+parameters:
   kind: Managed
   storageaccounttype: Premium_LRS
 provisioner: {{ .Values.cloudProvider.provisioner }}

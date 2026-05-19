@@ -1,5 +1,5 @@
 # Possibly still not the right home...
-devel: 
+devel:
   image: chat-client:latest
   npmbase: quay.io/hybridcloudpatterns/ubi-npm
   namespace: devsecops-ci
@@ -10,7 +10,7 @@ global:
     useCSV: False
     syncPolicy: Automatic
     installPlanApproval: Automatic
-  
+
   cicd:
     namespace: devsecops-ci
 
@@ -54,7 +54,7 @@ clusterGroup:
   - argo-rollouts
   - openshift-pipelines
   - devsecops-dev
-  
+
 #  subscriptions:  OpenShift Operator subscriptions from OLM/OperatorHub
 #  - name: the Operator package name (required)
 #    namespace: expected namespace as specified by Operator (defaults to openshift-operators)
@@ -151,7 +151,7 @@ clusterGroup:
       ignoreDifferences:
       - group: operators.openshift.io
         kind: Console
-        jsonPointers: 
+        jsonPointers:
           - /spec/plugins
 
     vault:
@@ -301,4 +301,3 @@ clusterGroup:
 #    path: path/to/myapp
 #    repoURL: https://github.com/vendor/applications.git
 #    targetRevision: main
-

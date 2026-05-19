@@ -10,7 +10,7 @@ replicaCount: 1
 
 containers:
   name: sonarqube
-  image: 
+  image:
     repository: quay.io/hybridcloudpatterns/sonarqube:8.3-community
     pullPolicy: IfNotPresent
   port: 9000
